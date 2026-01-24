@@ -16,8 +16,8 @@ public class Expectiminimax {
     public Heuristic heuristic;
     public Player computer;
 
-    private static final double WIN_SCORE = 10000;
-    private static final double LOSE_SCORE = -10000;
+    private static final double WIN_SCORE = 100000;
+    private static final double LOSE_SCORE = -100000;
 
     public Expectiminimax(int depth, boolean debug) {
         this.maxDepth = depth;
