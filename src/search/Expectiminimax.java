@@ -38,8 +38,6 @@ public class Expectiminimax {
         Move best = null;
         double bestVal = Double.NEGATIVE_INFINITY;
 
-        moves.sort((a, b) -> compareMoves(board, a, b));
-
         for (Move move : moves) {
             Board copy = board.copy();
             applyMove(copy, move);
@@ -63,21 +61,6 @@ public class Expectiminimax {
         }
 
         return new SearchResult(best, bestVal, nodes);
-    }
-
-    private int compareMoves(Board board, Move a, Move b) {
-        int scoreA = 0, scoreB = 0;
-
-        if (a.isExit) scoreA += 100;
-        if (b.isExit) scoreB += 100;
-
-        if (a.isSwap) scoreA += 50;
-        if (b.isSwap) scoreB += 50;
-
-        scoreA += a.from;
-        scoreB += b.from;
-
-        return scoreB - scoreA;
     }
 
     private double chance(Board board, int depth, boolean isMax) {
