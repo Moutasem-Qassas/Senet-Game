@@ -12,12 +12,12 @@ public class Expectiminimax {
 
     public int maxDepth;
     public boolean debug;
-    public int nodes;
+    public int states;
     public Heuristic heuristic;
     public Player computer;
 
-    private static final double WIN_SCORE = 100000;
-    private static final double LOSE_SCORE = -100000;
+    private static final double WIN_SCORE = 10000;
+    private static final double LOSE_SCORE = -10000;
 
     public Expectiminimax(int depth, boolean debug) {
         this.maxDepth = depth;
@@ -26,7 +26,7 @@ public class Expectiminimax {
     }
 
     public SearchResult search(Board board, Player player, int roll) {
-        nodes = 0;
+        states = 0;
         computer = player;
 
         List<Move> moves = board.getValidMoves(player, roll);
@@ -45,7 +45,7 @@ public class Expectiminimax {
             Player me = (computer.id == 1) ? copy.player1 : copy.player2;
             if (me.exited == Board.PAWNS) {
                 if (debug) System.out.println("Move: " + move + " -> WIN!");
-                return new SearchResult(move, WIN_SCORE, nodes);
+                return new SearchResult(move, WIN_SCORE, states);
             }
 
             double val = chance(copy, maxDepth - 1, false);
@@ -60,11 +60,11 @@ public class Expectiminimax {
             }
         }
 
-        return new SearchResult(best, bestVal, nodes);
+        return new SearchResult(best, bestVal, states);
     }
 
     private double chance(Board board, int depth, boolean isMax) {
-        nodes++;
+        states++;
 
         if (depth <= 0) {
             Player comp = (computer.id == 1) ? board.player1 : board.player2;
@@ -96,7 +96,7 @@ public class Expectiminimax {
     }
 
     private double max(Board board, int depth, int roll) {
-        nodes++;
+        states++;
 
         Player player;
         if (computer.id == 1) player = board.player1;
@@ -129,7 +129,7 @@ public class Expectiminimax {
     }
 
     private double min(Board board, int depth, int roll) {
-        nodes++;
+        states++;
 
         Player opponent;
         if (computer.id == 1) opponent = board.player2;

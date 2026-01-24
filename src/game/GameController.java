@@ -96,7 +96,7 @@ public class GameController {
             SearchResult result = ai.search(board, current, roll);
 
             if (debug) {
-                System.out.println("Nodes: " + result.nodes);
+                System.out.println("States: " + result.states);
                 System.out.println("Score: " + result.score);
             }
             chosen = result.bestMove;

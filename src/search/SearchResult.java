@@ -6,11 +6,11 @@ public class SearchResult {
 
     public Move bestMove;
     public double score;
-    public int nodes;
+    public int states;
 
-    public SearchResult(Move move, double score, int nodes) {
+    public SearchResult(Move move, double score, int states) {
         this.bestMove = move;
         this.score = score;
-        this.nodes = nodes;
+        this.states = states;
     }
 }
