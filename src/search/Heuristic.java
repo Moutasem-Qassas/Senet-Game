@@ -46,39 +46,29 @@ public class Heuristic {
             if (isLeader) {
                 if (pos == 29) {
                     score += 1800;
-                }
-                else if (pos == 25) {
+                } else if (pos == 25) {
                     score += 1500;
-                }
-                else if (pos == 28) {
+                } else if (pos == 28) {
                     score -= 1000;
-                }
-                else if (pos == 27) {
+                } else if (pos == 27) {
                     score -= 1000;
-                }
-                else if (pos == 26) {
+                } else if (pos == 26) {
                     score -= 1000;
-                }
-                else {
+                } else {
                     score += pos * 20;
                 }
-            }
-            else {
+            } else {
                 if (leaderSafe) {
                     if (pos == 29) {
                         score += 500;
-                    }
-                    else if (pos == 25) {
+                    } else if (pos == 25) {
                         score += 400;
-                    }
-                    else if (pos >= 26 && pos <= 28) {
+                    } else if (pos >= 26 && pos <= 28) {
                         score -= 200;
-                    }
-                    else {
+                    } else {
                         score += pos * 5;
                     }
-                }
-                else {
+                } else {
                     score += pos;
                 }
             }

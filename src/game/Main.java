@@ -56,7 +56,7 @@ public class Main {
             while (d != 0 && d != 1) {
                 System.out.println("Invalid input");
                 System.out.print("Debug? (1=yes, 0=no): ");
-                d=scanner.nextInt();
+                d = scanner.nextInt();
             }
             boolean debug = (d == 1);
 

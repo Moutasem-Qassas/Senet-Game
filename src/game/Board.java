@@ -1,6 +1,7 @@
 package game;
 
 import type.SquareType;
+
 import java.util.ArrayList;
 import java.util.List;
 
@@ -106,14 +107,11 @@ public class Board {
 
         if (type == SquareType.WATER) {
             sendToRebirth(pawn);
-        }
-        else if (type == SquareType.THREE_TRUTHS) {
+        } else if (type == SquareType.THREE_TRUTHS) {
             pawn.waitingFor = 3;
-        }
-        else if (type == SquareType.RE_ATOUM) {
+        } else if (type == SquareType.RE_ATOUM) {
             pawn.waitingFor = 2;
-        }
-        else if (type == SquareType.HORUS) {
+        } else if (type == SquareType.HORUS) {
             pawn.waitingFor = -1;
         }
     }
@@ -191,7 +189,8 @@ public class Board {
         return b;
     }
 
-    private Board() {}
+    private Board() {
+    }
 
     public void print() {
         System.out.println();
@@ -205,8 +204,8 @@ public class Board {
         for (int i = 20; i <= 29; i++) System.out.print(cell(i) + " ");
         System.out.println();
 
-        System.out.println("\nP1(O): " + player1.exited + "/"+ player1.pawns.size());
-        System.out.println("P2(X): " + player2.exited + "/"+ player2.pawns.size());
+        System.out.println("\nP1(O): " + player1.exited + "/" + player1.pawns.size());
+        System.out.println("P2(X): " + player2.exited + "/" + player2.pawns.size());
     }
 
     private String cell(int i) {
