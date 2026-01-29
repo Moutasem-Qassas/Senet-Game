@@ -32,7 +32,7 @@ public class Heuristic {
         double score = 0;
         Pawn leader = getMostAdvanced(player);
 
-        boolean leaderSafe = (leader != null && (leader.position == 25 || leader.position == 29));
+        boolean leaderSafe = (leader != null && (leader.position == 25));
 
         for (Pawn p : player.pawns) {
             int pos = p.position;
